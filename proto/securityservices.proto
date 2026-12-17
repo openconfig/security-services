@@ -354,6 +354,13 @@ message ImageIdentifier {
   }
 
   message AllHardwareModels {}
+
+  // Optional vendor-defined key-value pairs that distinguish image variants
+  // sharing the same os_family, os_version, and hardware (e.g.
+  // {"architecture": "x86_64"}). Should only be included if they are required
+  // to uniquely identify the image's artifacts (i.e. a distinct artifact
+  // exists for the specific value of the pair).
+  map<string, string> attributes = 5;
 }
 
 // Metadata describing a streamed SBOM document.
@@ -412,6 +419,11 @@ message ListInventoryRequest {
 
   // Optional filter by platform or hardware model if applicable.
   string platform = 3;
+
+  // Optional filter for artifacts whose identifier.attributes contains
+  // all specified key-value pairs. Empty means no attribute filtering.
+  // Keys that are unknown to the service must return an empty list.
+  map<string, string> attributes = 4;
 }
 
 message ListInventoryResponse {
